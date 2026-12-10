@@ -8,15 +8,15 @@
 
 <style>
 :root{
- --bg:#061a14;
- --panel:#0c2b22;
+ --bg:#ffffff;
+ --panel:#ffffff;
  --gold:#d4af37;
  --gold-soft:#b8962e;
  --white:#f5f5f5;
  --soft:#cfd8dc;
  --border:rgba(212,175,55,0.4);
  --fg:#f5f5f5;          /* 👈 DODAJ */
- --accent:#00ff99;      /* 👈 DODAJ (LED zelena) */
+ --accent:#1b9c00;      /* 👈 DODAJ (LED zelena) */
 }
 
 *{box-sizing:border-box}
@@ -24,7 +24,7 @@
 html,body{
  min-height:100%;
  margin:0;
- background: radial-gradient(circle at top, #0f3b2e 0%, #061a14 60%);
+ background:#ffffff;
  color:var(--fg);
  font-family:Arial,Helvetica,sans-serif;
  overflow-x:hidden;   /* samo horizontalno zabrani */
@@ -44,7 +44,7 @@ body{
  padding:clamp(10px,2vw,25px);
  display:flex;
  flex-direction:column;
- background:radial-gradient(circle at 50% 0%, rgba(0,255,150,0.08), transparent 60%);
+ background:#ffffff;
 }
 
 .header{
@@ -195,14 +195,14 @@ body{
 }
 
 .card{
- background:linear-gradient(145deg,#0c2b22,#081f19);
+ background:#ffffff;
  border:2px solid var(--border);
  border-radius:20px;
  padding:clamp(18px,2vw,30px) clamp(10px,1.2vw,18px);
  text-align:center;
  box-shadow:
-   0 0 20px rgba(0,0,0,0.6),
-   inset 0 0 15px rgba(0,0,0,0.4);
+   0 4px 18px rgba(0,0,0,0.12),
+   inset 0 0 0 rgba(0,0,0,0);
  transition:all 0.4s ease;
  overflow:visible;
 
@@ -235,7 +235,7 @@ body{
 .time{
  font-size: clamp(28px, 4.5vw, 75px);
  font-weight:900;
- color:var(--white);
+ color:#222222;
  font-family:'Orbitron', sans-serif;
  text-shadow:0 0 15px rgba(255,255,255,0.3);
 
@@ -258,13 +258,14 @@ body{
 
 .nextBox{
  font-size:40px;
+ font-weight:bold;
  color:var(--accent);
 }
 
 .hadis{
  font-size:clamp(18px,2.5vw,36px);
  text-align:center;
- color:var(--soft);
+ color:#d4af37;
  margin-top:20px;
  padding:15px;
  border-top:1px solid var(--border);
@@ -302,17 +303,20 @@ body{
  border:4px solid #00ff99;
 }
 
-@media (max-width:900px){
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr; /* Na mobitelu svaka kartica ide u svoju kolonu preko cijelog ekrana */
+    gap: 10px;
+  }
+  
+  .header-top {
+    grid-template-columns: 1fr; /* Slaže logo i naziv jedno ispod drugog */
+    text-align: center;
+  }
 
- .header-top{
-  grid-template-columns:1fr;
-  text-align:center;
- }
-
- .logo{
-  height:30px;
- }
-
+  .logo {
+    height: 50px; /* Smanjuje logo na mobitelu da ne zauzima previše prostora */
+  }
  .ornament{
   width:90%;
  }
@@ -358,7 +362,7 @@ body{
 ========================= */
 
 body.ramadan{
-  background: radial-gradient(circle at top, #0f3b2e 0%, #061a14 70%);
+  background:#ffffff;
 }
 
 body.ramadan .card{
@@ -407,7 +411,49 @@ body.ramadan .next{
     height:auto;
     filter:none;}
 
+
+/* =========================================================
+   SVIJETLA / BIJELA VERZIJA – ČARŠIJSKA VAKTIJA
+   Sadržaj, podaci i JavaScript funkcionalnost ostaju isti.
+   ========================================================= */
+html, body {
+  background: #ffffff !important;
+  color: #222222;
+}
+
+body.ramadan {
+  background: #ffffff !important;
+}
+
+.wrap {
+  background: #ffffff !important;
+}
+
+.card {
+  background: #ffffff !important;
+  border-color: rgba(184,134,11,0.38);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12),
+              inset 0 0 0 rgba(0,0,0,0);
+}
+
+.greg, .hijri {
+  color: #555555;
+}
+
+.time {
+  color: #222222;
+}
+
+.clock {
+  color: #008f5a;
+}
+
+button {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
 </style>
+
 </head>
 <body>
 
@@ -1188,7 +1234,7 @@ function rotateHadis(){
   },500);
 }
 
-setInterval(rotateHadis, 30000); // svakih 30 sekundi
+setInterval(rotateHadis, 10000); // svakih 10 sekundi
 rotateHadis();
 
 buildGrid();
